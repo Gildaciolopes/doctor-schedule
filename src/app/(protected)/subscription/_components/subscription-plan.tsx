@@ -52,7 +52,7 @@ export function SubscriptionPlan({
   });
 
   const features = [
-    "Cadastro de até 3 médicos",
+    "Cadastro de até 10 médicos",
     "Agendamentos ilimitados",
     "Métricas básicas",
     "Cadastro de pacientes",
