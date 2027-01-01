@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import React from "react";
 
 import { Button } from "@/components/ui/button";
+
+export const metadata: Metadata = {
+  title: "Termos de uso",
+  alternates: { canonical: "/terms" },
+};
 
 export default function TermsPage() {
   return (

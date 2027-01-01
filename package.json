@@ -50,6 +50,7 @@
     "sonner": "^2.0.4",
     "stripe": "^18.2.0",
     "tailwind-merge": "^3.3.0",
+    "three": "^0.188.0",
     "zod": "^3.25.42"
   },
   "devDependencies": {
@@ -60,6 +61,7 @@
     "@types/pg": "^8.20.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.188.0",
     "drizzle-kit": "^0.31.1",
     "eslint": "^9",
     "eslint-config-next": "15.3.3",
