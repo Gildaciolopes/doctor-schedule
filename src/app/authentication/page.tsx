@@ -1,4 +1,5 @@
 import { ChevronLeft } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -8,6 +9,11 @@ import { getSession } from "@/lib/get-session";
 
 import LoginForm from "./components/login-form";
 import SignUpForm from "./components/sign-up-form";
+
+export const metadata: Metadata = {
+  title: "Entrar ou criar conta",
+  robots: { index: false },
+};
 
 const AuthenticationPage = async ({
   searchParams,

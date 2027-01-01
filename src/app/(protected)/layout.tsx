@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { DemoUserHandler } from "@/components/demo-user-handler";
 import { TrialExpiredBanner } from "@/components/trial-expired-banner";
 import { TrialNotification } from "@/components/trial-notification";
@@ -5,6 +7,8 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { getSession } from "@/lib/get-session";
 
 import { AppSidebar } from "./_components/app-sidebar";
+
+export const metadata: Metadata = { title: "Painel", robots: { index: false } };
 
 export default async function Layout({
   children,

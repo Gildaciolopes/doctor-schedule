@@ -1,29 +1,36 @@
-import Benefits from "@/components/benefits";
-import ContactCTA from "@/components/contact";
-import Features from "@/components/features";
-import Footer from "@/components/footer";
-import Header from "@/components/header";
-import Hero from "@/components/hero";
-import Testimonials from "@/components/testimonials";
+import type { Metadata } from "next";
 
-const HomePage = () => {
-  return (
-    <div className="relative min-h-screen overflow-x-hidden bg-slate-50 dark:bg-[#030712]">
-      {/* Dot-grid texture */}
-      <div className="landing-grid pointer-events-none fixed inset-0" />
+import { Landing } from "@/components/landing";
+import { StructuredData } from "@/components/landing/structured-data";
+import { SITE } from "@/lib/site";
 
-      {/* Page content */}
-      <div className="relative z-10">
-        <Header />
-        <Hero />
-        <Features />
-        <Benefits />
-        <Testimonials />
-        <ContactCTA />
-        <Footer />
-      </div>
-    </div>
-  );
+// Same page for everyone: built once, served from the edge.
+export const dynamic = "force-static";
+
+export const metadata: Metadata = {
+  title: { absolute: SITE.title },
+  description: SITE.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: SITE.name,
+    title: SITE.title,
+    description: SITE.description,
+    locale: "pt_BR",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.title,
+    description: SITE.description,
+  },
 };
 
-export default HomePage;
+export default function HomePage() {
+  return (
+    <>
+      <StructuredData />
+      <Landing />
+    </>
+  );
+}

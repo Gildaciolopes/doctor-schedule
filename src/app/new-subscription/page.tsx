@@ -1,9 +1,15 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { getDaysRemainingInTrial } from "@/helpers/demo-trial";
 import { getSession } from "@/lib/get-session";
 
 import { SubscriptionPlan } from "../(protected)/subscription/_components/subscription-plan";
+
+export const metadata: Metadata = {
+  title: "Assinatura",
+  robots: { index: false },
+};
 
 export default async function Home() {
   const session = await getSession();

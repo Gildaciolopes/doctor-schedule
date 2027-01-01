@@ -42,6 +42,16 @@ src/app/
     stripe/webhook/               # Stripe webhook handler
 ```
 
+### Landing page
+
+`src/app/page.tsx` is static (`force-static`): never read the session there. Everything lives in `src/components/landing/`:
+
+- `content/` holds what changes often: `modules.ts` (blocks of the mosaic and the "Em breve" list), `plans.ts`, `faq.ts`, `contact.ts`, `journey.ts`. Only claims the app backs up go in.
+- `engine/` holds the 3D scene, the liquid glass and the scroll logic. `three` is imported on demand; all text must be in the server HTML, because AI crawlers do not run JavaScript.
+- `landing.css` is scoped under `.lp` and has its own tokens. The Tailwind rules below are for the app, not for this page.
+- In-page links use `<Link href="#id">`. A plain `<a href="#id">` breaks the back button with the App Router.
+- SEO: `src/lib/site.ts`, `src/app/robots.ts`, `src/app/sitemap.ts`, `structured-data.tsx`. App pages carry `robots: { index: false }`.
+
 ### Authentication & session
 
 `src/lib/auth.ts` — better-auth with `customSession` plugin. Every `getSession` call queries `usersTable` + `usersToClinicsTable` to attach `plan`, `isDemoUser`, `demoTrialEndsAt`, and `clinic` to the session user.
