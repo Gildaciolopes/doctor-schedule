@@ -49,7 +49,7 @@ export const MODULES: Module[] = [
   {
     id: "faturamento",
     title: "Faturamento",
-    text: "por dia e por médico, somado a cada consulta marcada.",
+    text: "por dia, somado a cada consulta marcada.",
     status: "ativo",
     cols: 7,
     art: "faturamento",

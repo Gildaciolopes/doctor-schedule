@@ -101,7 +101,7 @@ export function startHero(lp: HTMLElement) {
       stage.render(closing ? late : shown, dt, time, calm, closing);
       if (!closing) tags.forEach((t, i) => stage!.label(t, i, time, calm));
     }
-    if (!calm && (stage || playing)) wake();
+    if (playing || (stage && !calm)) wake();
   }
   function wake() {
     if (raf || gone || !visible || document.hidden) return;
@@ -143,6 +143,10 @@ export function startHero(lp: HTMLElement) {
   where.observe(end);
   undo.push(() => where.disconnect());
 
+  /** No picture: the still one takes its place. */
+  const fail = () => {
+    lp.dataset.nogl = "";
+  };
   async function build() {
     if (gone) return;
     const { createHeroStage } = await import("./hero-stage");
@@ -151,7 +155,7 @@ export function startHero(lp: HTMLElement) {
     if (gone) return built?.dispose();
     stage = built;
     if (!stage) {
-      lp.dataset.nogl = "";
+      fail();
       return;
     }
     const { canvas, spin, lean, nod } = stage;
@@ -198,8 +202,9 @@ export function startHero(lp: HTMLElement) {
 
   words(hour);
   thumb.set(hour);
+  setPlay(playing);
   document.addEventListener("visibilitychange", wake, { signal });
-  void document.fonts.ready.then(() => whenIdle(() => void build()));
+  void document.fonts.ready.then(() => whenIdle(() => build().catch(fail)));
   wake();
   return () => {
     gone = true;

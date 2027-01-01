@@ -27,8 +27,8 @@ export const FAQ: { q: string; a: string }[] = [
     a: "Serve. Você cadastra um médico, define dias, horários e valor da consulta, e já pode marcar.",
   },
   {
-    q: "Duas pessoas podem marcar o mesmo horário?",
-    a: "Não. Ao marcar, o sistema mostra só os horários livres daquele médico e recusa um horário que já foi ocupado.",
+    q: "Como o sistema evita dois pacientes no mesmo horário?",
+    a: "Ao marcar, o sistema mostra os horários livres daquele médico e recusa um horário que já foi ocupado.",
   },
   {
     q: "Consigo exportar os meus dados?",

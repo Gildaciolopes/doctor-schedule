@@ -61,17 +61,21 @@ export function startJourney(root: HTMLElement) {
       times.forEach((t) => (t.textContent = hm(minute)));
     }
   }
-  steps.forEach((e, i) =>
-    e.querySelector("button")!.addEventListener(
-      "click",
-      () =>
-        scrollTo({
-          top: root.offsetTop + (i / LAST) * (root.offsetHeight - innerHeight),
-          behavior: prefersStill() ? "auto" : "smooth",
-        }),
+  steps.forEach((e, i) => {
+    const button = e.querySelector("button")!;
+    const go = () =>
+      scrollTo({
+        top: root.offsetTop + (i / LAST) * (root.offsetHeight - innerHeight),
+        behavior: prefersStill() ? "auto" : "smooth",
+      });
+    button.addEventListener("click", go, { signal });
+    // On phones only the current step is drawn, so keyboard focus brings its step along.
+    button.addEventListener(
+      "focus",
+      () => button.matches(":focus-visible") && go(),
       { signal },
-    ),
-  );
+    );
+  });
 
   function frame(stamp: number) {
     raf = 0;
@@ -120,7 +124,7 @@ export function startJourney(root: HTMLElement) {
     ([e]) => {
       if (!e.isIntersecting) return;
       near.disconnect();
-      whenIdle(() => void build(), 600);
+      whenIdle(() => build().catch(() => undefined), 600);
     },
     { rootMargin: "1600px 0px" },
   );

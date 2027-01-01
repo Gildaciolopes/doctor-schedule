@@ -238,7 +238,7 @@ function Faturamento({ clinic }: ArtProps) {
   const today = todayOf(clinic);
   const days: [string, number][] = [
     ...clinic.week,
-    ["hoje", today.reduce((a, b) => a + b)],
+    ["hoje", today.reduce((a, count, i) => a + count * DOCS[i].price, 0)],
   ];
   const total = days.reduce((a, [, v]) => a + v, 0);
   const [shown, setShown] = useState(total);
@@ -283,7 +283,9 @@ function Faturamento({ clinic }: ArtProps) {
         {DOCS.map((d, i) => (
           <li key={d.name}>
             <span>{d.name}, hoje</span>
-            <b>{brl(today[i])}</b>
+            <b>
+              {today[i]} {today[i] === 1 ? "consulta" : "consultas"}
+            </b>
           </li>
         ))}
       </ul>

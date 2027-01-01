@@ -98,7 +98,7 @@ export function Hero() {
             <rect x="9.400" y="2" width="3.600" height="12" rx="1.200" />
           </svg>
         </button>
-        <output className="clock" htmlFor="hour">
+        <output className="clock" htmlFor="hour" aria-live="off">
           {hm(START)}
         </output>
         <label className="range">

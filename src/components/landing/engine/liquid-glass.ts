@@ -283,7 +283,7 @@ export function glassLens(bar: HTMLElement, { items = "a,button" } = {}) {
     if (e.type === "pointerup") {
       swallow = true;
       setTimeout(() => (swallow = false), 0);
-      if (over !== now) setTimeout(() => options()[over]?.click(), 0);
+      setTimeout(() => options()[over]?.click(), 0);
     }
     aim(picked, false);
     motion.wake();

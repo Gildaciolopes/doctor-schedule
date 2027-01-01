@@ -76,7 +76,7 @@ export const STEPS: Step[] = [
   },
   {
     title: "Com o médico",
-    text: "O horário é dela. Ninguém mais consegue marcar por cima.",
+    text: "O horário dela aparece ocupado para quem for marcar.",
     card: {
       head: "Agenda do Dr. Caio",
       me: 1,
@@ -92,14 +92,14 @@ export const STEPS: Step[] = [
   },
   {
     title: "No faturamento",
-    text: "O valor já conta no total do dia e no do médico, sem ninguém digitar de novo.",
+    text: "O valor já conta no total do dia, sem ninguém digitar de novo.",
     card: {
       head: "Faturamento de hoje",
       me: 0,
       rows: [
         ["Nina Castro", "R$ 320"],
-        ["Dr. Caio", "R$ 960"],
-        ["Clínica", "R$ 2.140"],
+        ["Consultas", "8"],
+        ["Total do dia", "R$ 2.140"],
       ],
     },
     from: 693,

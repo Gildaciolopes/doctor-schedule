@@ -122,10 +122,8 @@ export function reduce(s: Clinic, a: Action): Clinic {
   };
 }
 
-/** Revenue of today for each doctor, straight from the schedule. */
+/** Appointments of today for each doctor, straight from the schedule. */
 export const todayOf = (s: Clinic) =>
   DOCS.map(
-    (d, i) =>
-      Object.keys(s.taken).filter((k) => k.startsWith(`${i}-`)).length *
-      d.price,
+    (_, i) => Object.keys(s.taken).filter((k) => k.startsWith(`${i}-`)).length,
   );
